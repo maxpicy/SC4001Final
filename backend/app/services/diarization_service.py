@@ -87,7 +87,7 @@ class DiarizationService:
         logger.info("Loading diarization model: %s", model_id)
         self.pipeline = PyannotePipeline.from_pretrained(
             model_id,
-            use_auth_token=token,
+            #use_auth_token=token,
         )
 
         if config.device.startswith("cuda"):
