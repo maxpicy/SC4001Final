@@ -1,0 +1,27 @@
+#!/bin/bash
+#PBS -N mb_large_emotion
+#PBS -P personal-PLACEHOLER
+#PBS -l select=1:ngpus=1:ncpus=8:mem=48gb
+#PBS -l walltime=08:00:00
+#PBS -j oe
+
+set -e
+cd "$PBS_O_WORKDIR"
+exec >> "${PBS_O_WORKDIR}/../logs/train_large_${PBS_JOBID}.out" 2>&1
+
+echo "=== mb_large_emotion: $(date) ==="
+echo "host: $(hostname)"
+nvidia-smi || true
+
+module load pytorch/2.6.0-py3-cu11.8
+
+export HF_HOME=PLACEHOLER
+mkdir -p "$HF_HOME"
+
+python train.py \
+  --model answerdotai/ModernBERT-large \
+  --data-dir PLACEHOLER
+  --output-dir PLACEHOLER
+  --epochs 2 --batch-size 16 --lr 2e-5
+
+echo "=== done: $(date) ==="

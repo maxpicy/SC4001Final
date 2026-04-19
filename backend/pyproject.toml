@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "emotispeech"
+version = "0.1.0"
+description = "Word-level multimodal speech emotion recognition with rolling-window SER + TER fusion"
+requires-python = ">=3.10"
+dependencies = [
+    # Web server
+    "fastapi>=0.110.0",
+    "uvicorn[standard]>=0.27.0",
+    "python-multipart>=0.0.9",
+    "pydantic>=2.0",
+    "python-dotenv>=1.0.0",
+
+    # ML / audio
+    "torch>=2.1.0",
+    "torchaudio>=2.1.0",
+    "transformers>=5.5.0",
+    "huggingface_hub>=0.24.0",
+    "openai-whisper>=20240930",
+    "funasr>=1.2.0",
+    "pyannote-audio>=3.1.0",
+    "librosa>=0.10.0",
+    "soundfile>=0.12.0",
+
+    # Numerics + CLI
+    "numpy>=1.24.0",
+    "scipy>=1.11.0",
+    "click>=8.1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "httpx>=0.27.0",
+]
+training = [
+    "datasets>=2.18.0",
+    "pandas>=2.0.0",
+    "scikit-learn>=1.3.0",
+    "accelerate>=0.30.0",
+]
+
+[project.scripts]
+emotispeech = "cli:main"
+
+[tool.setuptools]
+py-modules = ["cli"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "slow: requires model downloads",
+    "integration: full pipeline test",
+]
